@@ -88,6 +88,13 @@
   .aviso-entrega b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;display:block}
   .aviso-entrega i{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--marrom2)}
 
+  .galeria{padding:40px 0 0;text-align:center}
+  .trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho figure{flex:0 0 min(260px,72%);scroll-snap-align:start;margin:0;min-width:0}
+  .trilho img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:var(--sombra);border:1px solid #eadfc8}
+  .setas{display:flex;justify-content:center;gap:12px;margin-top:6px}
+  .setas button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro-claro);background:var(--papel);color:var(--marrom);font-size:1.6rem;cursor:pointer;line-height:1}
   .entregas{padding:40px 0 10px;text-align:center}
   .taxas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:720px;margin:0 auto}
   .taxa-box{background:var(--papel);border:1px solid #eadfc8;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px}
@@ -171,6 +178,13 @@
   <section class="cat" id="mousse">
     <div class="cat-titulo"><h2>MOUSSE</h2><p>Pote 175 ml <b>R$ 10</b> · Pote 200 ml <b>R$ 12</b></p></div>
     <div class="grade" id="grade-mousse"></div>
+  </section>
+
+  <section class="galeria" id="galeria">
+    <div class="cat-titulo"><h2>GALERIA</h2><p>Doce no pote do jeito que a gente gosta</p></div>
+    <div class="trilho" id="trilho" tabindex="0" aria-label="Fotos de bolo no pote"></div>
+    <div class="setas"><button id="g-ant" aria-label="Foto anterior">‹</button><button id="g-prox" aria-label="Próxima foto">›</button></div>
+    <p class="nota-foto">Fotos ilustrativas.</p>
   </section>
 
   <section class="entregas" id="entregas">
@@ -380,6 +394,14 @@ document.getElementById("enviar").addEventListener("click",e=>{
   e.currentTarget.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
 });
 
+{
+  const tr=document.getElementById("trilho");
+  tr.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<figure><img src="img/galeria/g${n}.jpg" alt="Bolo no pote" loading="lazy"></figure>`).join("");
+  const passo=d=>{const f=tr.querySelector("figure");tr.scrollBy({left:d*((f?f.offsetWidth:260)+14),behavior:"smooth"});};
+  document.getElementById("g-ant").onclick=()=>passo(-1);
+  document.getElementById("g-prox").onclick=()=>passo(1);
+  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")passo(1);if(e.key==="ArrowLeft")passo(-1);});
+}
 document.getElementById("link-zap").href=`https://wa.me/${WHATSAPP}`;
 montar(); atualizar();
 </script>
