@@ -3,51 +3,51 @@
   "itens": {
     "bolo-morango__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 13
     },
     "bolo-morango__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 8
     },
     "bolo-maracuja__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 5
     },
     "bolo-maracuja__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 4
     },
     "bolo-chocolate__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 3
     },
     "bolo-chocolate__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 4
     },
     "mousse-cupuacu__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 3
     },
     "mousse-cupuacu__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 4
     },
     "mousse-maracuja__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 5
     },
     "mousse-maracuja__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 6
     },
     "mousse-morango__175": {
       "preco": 10,
-      "estoque": null
+      "estoque": 6
     },
     "mousse-morango__200": {
       "preco": 12,
-      "estoque": null
+      "estoque": 4
     }
   }
 }
