@@ -35,6 +35,14 @@
   .ornato:before,.ornato:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--ouro))}
   .ornato:after{transform:scaleX(-1)}
   .folha{position:absolute;opacity:.55;width:90px;height:90px}
+  .menu-dono{position:absolute;right:12px;top:12px;z-index:15}
+  #tres-pontos{width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro-claro);background:var(--papel);color:var(--marrom);font-size:1.5rem;line-height:1;cursor:pointer}
+  .menu{position:absolute;right:0;top:50px;background:var(--papel);border:1px solid var(--ouro-claro);border-radius:12px;box-shadow:var(--sombra);min-width:170px;overflow:hidden;text-align:left}
+  .menu a{display:block;padding:13px 16px;color:var(--marrom);text-decoration:none;font-weight:700}
+  .menu a:hover{background:var(--creme2)}
+  .card.esgotado .foto img{filter:grayscale(.85);opacity:.7}
+  .aviso-est{font-size:.8rem;font-weight:700;color:#B5461F}
+  .card.esgotado .qtd{opacity:.4;pointer-events:none}
   .folha.e{left:14px;top:14px}.folha.d{right:14px;top:14px;transform:scaleX(-1)}
 
   .hero{text-align:center;padding:10px 20px 40px;max-width:1080px;margin:0 auto;display:grid;gap:30px;align-items:center}
@@ -148,6 +156,10 @@
 <body>
 
 <header class="topo">
+  <div class="menu-dono">
+    <button id="tres-pontos" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false">⋮</button>
+    <div id="menu-dono" class="menu" hidden><a href="admin/">Área do dono</a></div>
+  </div>
   <svg class="folha e" viewBox="0 0 100 100" fill="none" stroke="#B8913F" stroke-width="1.4"><path d="M8 92 C30 60 50 40 92 8"/><path d="M30 62c-10-4-16-12-16-22 10 2 16 10 16 22zM48 44c-10-4-16-12-16-22 10 2 16 10 16 22zM66 28c-9-4-14-11-14-20 9 2 14 9 14 20zM40 54c4-10 12-15 22-15-2 10-10 15-22 15zM58 37c4-9 11-13 20-13-2 9-9 13-20 13z"/></svg>
   <svg class="folha d" viewBox="0 0 100 100" fill="none" stroke="#B8913F" stroke-width="1.4"><path d="M8 92 C30 60 50 40 92 8"/><path d="M30 62c-10-4-16-12-16-22 10 2 16 10 16 22zM48 44c-10-4-16-12-16-22 10 2 16 10 16 22zM66 28c-9-4-14-11-14-20 9 2 14 9 14 20zM40 54c4-10 12-15 22-15-2 10-10 15-22 15zM58 37c4-9 11-13 20-13-2 9-9 13-20 13z"/></svg>
   <div class="mono" aria-hidden="true"><span class="c">C</span><span class="k">K</span></div>
@@ -166,17 +178,17 @@
     <span class="selo">Pedido pelo WhatsApp</span>
   </div>
   </div>
-  <div class="hero-foto"><img src="img/hero.jpg" alt="Potes de doce com morango por cima"><div class="selo-preco"><small>a partir de</small><b>R$ 10</b></div></div>
+  <div class="hero-foto"><img src="img/hero.jpg" alt="Potes de doce com morango por cima"><div class="selo-preco"><small>a partir de</small><b id="a-partir">R$ 10</b></div></div>
 </section>
 
 <main class="wrap">
   <section class="cat" id="bolo">
-    <div class="cat-titulo"><h2>BOLO NO POTE</h2><p>Pote 175 ml <b>R$ 10</b> · Pote 200 ml <b>R$ 12</b></p></div>
+    <div class="cat-titulo"><h2>BOLO NO POTE</h2><p>Potes de 175 ml e 200 ml</p></div>
     <div class="grade" id="grade-bolo"></div>
   </section>
 
   <section class="cat" id="mousse">
-    <div class="cat-titulo"><h2>MOUSSE</h2><p>Pote 175 ml <b>R$ 10</b> · Pote 200 ml <b>R$ 12</b></p></div>
+    <div class="cat-titulo"><h2>MOUSSE</h2><p>Potes de 175 ml e 200 ml</p></div>
     <div class="grade" id="grade-mousse"></div>
   </section>
 
@@ -277,6 +289,9 @@ const PRODUTOS = [
 ];
 /* ================================================== */
 
+let CONFIG = {}; // preços e estoque do dono (produtos.json)
+function preco(k){const c=CONFIG[k]; if(c&&typeof c.preco==="number") return c.preco; return TAMANHOS.find(t=>t.ml==k.split("__")[1]).preco;}
+function estoque(k){const c=CONFIG[k]; return (c&&typeof c.estoque==="number")?c.estoque:null;}
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const carrinho = {};
 
@@ -293,12 +308,14 @@ function montar(){
     const g = document.getElementById("grade-"+cat);
     PRODUTOS.filter(p=>p.cat===cat).forEach(p=>TAMANHOS.forEach(t=>{
       const k=p.id+"__"+t.ml;
+      const est=estoque(k);
       const el = document.createElement("article");
-      el.className="card";
+      el.className="card"+(est===0?" esgotado":"");
       el.innerHTML = `<div class="foto"><span class="tag">${cat==="bolo"?"Bolo no pote":"Mousse"}</span><span class="tag-ml">${t.ml} ml</span>
           <img src="${p.foto}" alt="${cat==="bolo"?"Bolo no pote":"Mousse"} de ${p.nome}, pote de ${t.ml} ml" loading="lazy" onerror="this.outerHTML=potinho(${JSON.stringify(p.cores).replace(/"/g,"'")},'${cat}')"></div>
         <div class="card-corpo"><h3>${p.nome} <span class="h-ml">· ${t.ml} ml</span></h3><p class="desc">${p.desc}</p>
-          <div class="linha"><span class="preco">${brl(t.preco)}</span>
+          ${est===0?'<span class="aviso-est">Esgotado</span>':(est!==null&&est<=5?`<span class="aviso-est">Últimas ${est} unidades</span>`:"")}
+          <div class="linha"><span class="preco">${brl(preco(k))}</span>
             <div class="qtd"><button aria-label="Tirar um ${p.nome} ${t.ml} ml" data-id="${k}" data-d="-1">−</button><span id="q-${k}">0</span><button class="mais" aria-label="Adicionar um ${p.nome} ${t.ml} ml" data-id="${k}" data-d="1">+</button></div>
           </div></div>`;
       g.appendChild(el);
@@ -308,13 +325,15 @@ function montar(){
 }
 
 function mudar(id,d){
-  carrinho[id] = Math.max(0,(carrinho[id]||0)+d);
+  const est=estoque(id), atual=carrinho[id]||0;
+  if(d>0 && est!==null && atual>=est){ return; }
+  carrinho[id] = Math.max(0,atual+d);
   if(!carrinho[id]) delete carrinho[id];
   atualizar();
 }
 
 function info(k){const [id,ml]=k.split("__");const p=PRODUTOS.find(x=>x.id===id);const t=TAMANHOS.find(x=>x.ml==ml);
-  return {nome:`${p.cat==="bolo"?"Bolo no pote":"Mousse"} ${p.nome} ${t.ml} ml`, preco:t.preco};}
+  return {nome:`${p.cat==="bolo"?"Bolo no pote":"Mousse"} ${p.nome} ${t.ml} ml`, preco:preco(k)};}
 function totais(){
   let qtd=0,total=0;
   for(const k in carrinho){qtd+=carrinho[k];total+=carrinho[k]*info(k).preco;}
@@ -403,7 +422,17 @@ document.getElementById("enviar").addEventListener("click",e=>{
   tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")passo(1);if(e.key==="ArrowLeft")passo(-1);});
 }
 document.getElementById("link-zap").href=`https://wa.me/${WHATSAPP}`;
-montar(); atualizar();
+{
+  const b=document.getElementById("tres-pontos"), m=document.getElementById("menu-dono");
+  b.onclick=e=>{e.stopPropagation(); m.hidden=!m.hidden; b.setAttribute("aria-expanded",String(!m.hidden));};
+  document.addEventListener("click",()=>{m.hidden=true;b.setAttribute("aria-expanded","false");});
+}
+function iniciar(){
+  montar(); atualizar();
+  const precos=PRODUTOS.flatMap(p=>TAMANHOS.map(t=>preco(p.id+"__"+t.ml)));
+  document.getElementById("a-partir").textContent=brl(Math.min(...precos)).replace(",00","");
+}
+fetch("produtos.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{CONFIG=(j&&j.itens)||{};}).catch(()=>{}).finally(iniciar);
 </script>
 </body>
 </html>

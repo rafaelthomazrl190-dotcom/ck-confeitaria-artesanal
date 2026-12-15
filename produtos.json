@@ -1,0 +1,53 @@
+{
+  "atualizado": "2026-12-14",
+  "itens": {
+    "bolo-morango__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "bolo-morango__200": {
+      "preco": 12,
+      "estoque": null
+    },
+    "bolo-maracuja__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "bolo-maracuja__200": {
+      "preco": 12,
+      "estoque": null
+    },
+    "bolo-chocolate__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "bolo-chocolate__200": {
+      "preco": 12,
+      "estoque": null
+    },
+    "mousse-cupuacu__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "mousse-cupuacu__200": {
+      "preco": 12,
+      "estoque": null
+    },
+    "mousse-maracuja__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "mousse-maracuja__200": {
+      "preco": 12,
+      "estoque": null
+    },
+    "mousse-morango__175": {
+      "preco": 10,
+      "estoque": null
+    },
+    "mousse-morango__200": {
+      "preco": 12,
+      "estoque": null
+    }
+  }
+}
